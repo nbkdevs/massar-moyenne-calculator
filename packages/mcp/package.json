@@ -1,0 +1,16 @@
+{
+  "name": "massar-moyenne-mcp",
+  "version": "1.0.0",
+  "description": "MCP server (stdio) for the unofficial Moroccan grade calculator: weighted moyenne, bac average 50/25/25, national-exam mark needed, Code Massar format check, 2026-2027 school calendar.",
+  "keywords": ["mcp", "massar", "moyenne", "morocco", "education"],
+  "homepage": "https://waliyemassar.com/",
+  "repository": { "type": "git", "url": "git+https://github.com/nbkdevs/massar-moyenne-calculator.git", "directory": "packages/mcp" },
+  "license": "MIT",
+  "author": "Waliye Massar (https://waliyemassar.com/)",
+  "bin": { "massar-moyenne-mcp": "server.js" },
+  "main": "server.js",
+  "files": ["server.js", "README.md", "LICENSE"],
+  "dependencies": { "massar-moyenne": "^1.0.0" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "massar-moyenne-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Docker image: unofficial Moroccan grade (moyenne) calculator API and page",
+  "homepage": "https://waliyemassar.com/",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" }
+}

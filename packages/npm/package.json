@@ -1,0 +1,17 @@
+{
+  "name": "massar-moyenne",
+  "version": "1.0.0",
+  "description": "Unofficial Moroccan grade calculator for Massar marks: subject and weighted averages (moyenne), bac average 50/25/25, national-exam mark you still need, mentions, Code Massar format check and the 2026-2027 school calendar. Offline, zero dependencies.",
+  "keywords": ["massar", "moyenne", "bac-maroc", "morocco", "grade-calculator", "education", "moutamadris", "calcul-moyenne", "cli"],
+  "homepage": "https://waliyemassar.com/",
+  "bugs": { "url": "https://github.com/nbkdevs/massar-moyenne-calculator/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/nbkdevs/massar-moyenne-calculator.git", "directory": "packages/npm" },
+  "license": "MIT",
+  "author": "Waliye Massar (https://waliyemassar.com/)",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "bin": { "massar-moyenne": "bin/cli.js" },
+  "files": ["lib/", "bin/", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,72 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/massar_moyenne"
+
+M = MassarMoyenne
+HELP = <<~TXT
+  massar-moyenne: unofficial Moroccan grade (moyenne) calculator. Offline.
+
+    massar-moyenne subject 12 15.5 9            mean of one subject's tests
+    massar-moyenne weighted 14:7 12.5:5 9:3     weighted average, grade:coefficient
+    massar-moyenne year 11.25 13.5              annual average from two semesters
+    massar-moyenne bac 11 13.5 15               bac average: national regional continuous
+    massar-moyenne need 8.5 12 [--target 12]    national-exam average you still need
+    massar-moyenne mention 14.2                 mention for an average
+    massar-moyenne code G123456789              check a Code Massar format (never sent anywhere)
+    massar-moyenne holidays [YYYY-MM-DD]        current or next school break 2026-2027
+
+  Not affiliated with the Ministry of National Education. Never type a password here.
+TXT
+
+def mline(avg)
+  x = M.mention(avg)
+  "#{x[:fr]} | #{x[:ar]} | #{x[:en]}"
+end
+
+args = ARGV.dup
+cmd = args.shift
+target = 10.0
+if (i = args.index("--target"))
+  target = Float(args[i + 1])
+  args.slice!(i, 2)
+end
+begin
+  out = case cmd
+        when "subject" then format("Subject average: %.2f/20", M.subject_average(args))
+        when "weighted"
+          a = M.weighted_average(args.map { |s| g, c = s.split(":"); [g, c || 1] })
+          format("Weighted average: %.2f/20\nMention: %s", a, mline(a))
+        when "year"
+          a = M.year_average(args[0], args[1])
+          format("Annual average: %.2f/20\nMention: %s", a, mline(a))
+        when "bac"
+          a = M.bac_average(args[0], args[1], args[2])
+          format("Bac average (50%% national + 25%% regional + 25%% continuous): %.2f/20\nMention: %s", a, mline(a))
+        when "need"
+          r = M.required_national(target, args[0], args[1])
+          case r[:status]
+          when "secured" then format("Target %g/20 is already secured by the regional and continuous marks.", target)
+          when "impossible" then format("Target %g/20 needs %.2f/20 on the national exam: not reachable.", target, r[:value])
+          else format("To reach %g/20 you need at least %.2f/20 on the national exam.", target, r[:value])
+          end
+        when "mention" then mline(args[0])
+        when "code"
+          r = M.check_massar_code(args.join(" "))
+          s = "#{r[:valid] ? 'Format OK' : 'Format not valid'}: #{r[:normalized].empty? ? '(empty)' : r[:normalized]}"
+          s += "\nNotes: #{r[:problems].join(', ')}" unless r[:problems].empty?
+          "#{s}\nFormat check only; it cannot tell whether a code exists."
+        when "holidays"
+          b = M.next_break(args[0])
+          if b
+            "#{b[:status] == 'current' ? 'Now' : 'Next'}: #{b[:fr]} | #{b[:ar]} (#{b[:start]} to #{b[:end]})"
+          else
+            "No more breaks in the 2026-2027 calendar."
+          end
+        else HELP
+        end
+  puts out
+rescue ArgumentError, TypeError => e
+  warn "Error: #{e.message}"
+  exit 1
+end

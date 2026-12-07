@@ -1,0 +1,24 @@
+name: massar-moyenne
+base: core24
+version: '1.0.0'
+summary: Unofficial Moroccan grade calculator (moyenne, bac, mark needed)
+description: |
+  Weighted moyenne out of 20 with coefficients, the bac average (50% national,
+  25% regional, 25% continuous assessment), the national-exam mark still needed,
+  mentions, a Code Massar format check and the 2026-2027 school breaks.
+  Offline. Not affiliated with the Ministry of National Education.
+  Guides: https://waliyemassar.com/
+website: https://waliyemassar.com/
+source-code: https://github.com/nbkdevs/massar-moyenne-calculator
+license: MIT
+grade: stable
+confinement: strict
+
+apps:
+  massar-moyenne:
+    command: bin/massar-moyenne
+
+parts:
+  massar-moyenne:
+    plugin: rust
+    source: packages/crates

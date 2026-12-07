@@ -1,0 +1,118 @@
+{
+  "manifest_version": 3,
+  "name": "Zellige Morning",
+  "version": "1.0.0",
+  "description": "Emerald frame, soft cream toolbar and a sunlit Moroccan zellige tile wall on every new tab.",
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_toolbar": "images/theme_toolbar.png",
+      "theme_ntp_background": "images/theme_ntp_background.png",
+      "theme_tab_background": "images/theme_tab_background.png"
+    },
+    "colors": {
+      "frame": [
+        14,
+        92,
+        70
+      ],
+      "frame_inactive": [
+        52,
+        120,
+        100
+      ],
+      "toolbar": [
+        248,
+        243,
+        230
+      ],
+      "tab_text": [
+        20,
+        60,
+        48
+      ],
+      "tab_background_text": [
+        232,
+        246,
+        238
+      ],
+      "bookmark_text": [
+        14,
+        92,
+        70
+      ],
+      "ntp_background": [
+        240,
+        232,
+        214
+      ],
+      "ntp_text": [
+        20,
+        60,
+        48
+      ],
+      "ntp_link": [
+        14,
+        122,
+        92
+      ],
+      "ntp_header": [
+        14,
+        92,
+        70
+      ],
+      "ntp_section": [
+        248,
+        243,
+        230
+      ],
+      "button_background": [
+        14,
+        122,
+        92
+      ],
+      "toolbar_button_icon": [
+        14,
+        92,
+        70
+      ],
+      "omnibox_background": [
+        255,
+        252,
+        246
+      ],
+      "omnibox_text": [
+        20,
+        60,
+        48
+      ]
+    },
+    "tints": {
+      "buttons": [
+        0.45,
+        0.6,
+        0.35
+      ],
+      "frame": [
+        -1,
+        -1,
+        -1
+      ],
+      "frame_inactive": [
+        -1,
+        -1,
+        -1
+      ],
+      "background_tab": [
+        -1,
+        -1,
+        -1
+      ]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat",
+      "ntp_logo_alternate": 1
+    }
+  }
+}

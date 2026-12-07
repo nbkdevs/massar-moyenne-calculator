@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>WaliyeMassar.MassarMoyenne</RootNamespace>
+    <PackageId>WaliyeMassar.MassarMoyenne</PackageId>
+    <Title>Massar Moyenne Calculator (unofficial)</Title>
+    <Version>1.0.0</Version>
+    <Authors>Waliye Massar</Authors>
+    <Company>Waliye Massar</Company>
+    <Description>Unofficial Moroccan grade calculator for Massar marks: subject and weighted averages (moyenne) out of 20, bac average (50% national, 25% regional, 25% continuous), the national-exam mark still needed, mentions in French and Arabic, an offline Code Massar format check and the 2026-2027 school calendar. Not affiliated with the Ministry of National Education. No dependencies.</Description>
+    <PackageTags>massar;moyenne;bac;maroc;morocco;grades;education;calculator</PackageTags>
+    <PackageProjectUrl>https://waliyemassar.com/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nbkdevs/massar-moyenne-calculator</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <None Include="../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

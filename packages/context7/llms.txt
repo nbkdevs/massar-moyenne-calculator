@@ -1,0 +1,16 @@
+# Massar Moyenne Calculator
+
+> Unofficial Moroccan grade calculator: weighted moyenne out of 20, bac average (50% national + 25% regional + 25% continuous), the national-exam mark still needed, mentions, a Code Massar format check and the 2026-2027 school breaks. Same maths in JavaScript, Python, Rust, Dart, C#, Ruby and PHP, plus a Docker API, a browser calculator and an Android app. Not affiliated with the Ministry of National Education.
+
+## Docs
+
+- [README](https://github.com/nbkdevs/massar-moyenne-calculator/blob/main/README.md): overview, install, links
+- [Shared spec](https://github.com/nbkdevs/massar-moyenne-calculator/blob/main/packages/SPEC.md): formulas, rounding, reference values
+- [npm package](https://github.com/nbkdevs/massar-moyenne-calculator/blob/main/packages/npm/README.md): `weightedAverage`, `bacAverage`, `requiredNational`, `mention`, `checkMassarCode`, `nextBreak`
+- [PyPI package](https://github.com/nbkdevs/massar-moyenne-calculator/blob/main/packages/pypi/README.md): `weighted_average`, `bac_average`, `required_national`
+- [Docker API](https://github.com/nbkdevs/massar-moyenne-calculator/blob/main/packages/docker/README.md): `/api/average`, `/api/bac`, `/api/need`, `/api/code`, `/api/calendar`
+- [Agent skill](https://github.com/nbkdevs/massar-moyenne-calculator/blob/main/skills/massar-moyenne/SKILL.md): step-by-step procedure
+
+## Optional
+
+- [Massar Service](https://waliyemassar.com/): guides to Massar login, results and the school calendar

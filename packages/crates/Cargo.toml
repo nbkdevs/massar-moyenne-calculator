@@ -1,0 +1,21 @@
+[package]
+name = "massar-moyenne"
+version = "1.0.0"
+edition = "2021"
+description = "Unofficial Moroccan grade calculator for Massar marks: moyenne, bac average 50/25/25, national-exam mark you still need, mentions, Code Massar format check, 2026-2027 school calendar. Library + CLI, no dependencies."
+license = "MIT"
+authors = ["Waliye Massar"]
+homepage = "https://waliyemassar.com/"
+documentation = "https://docs.rs/massar-moyenne"
+repository = "https://github.com/nbkdevs/massar-moyenne-calculator"
+readme = "README.md"
+keywords = ["massar", "moyenne", "morocco", "grades", "education"]
+categories = ["command-line-utilities", "date-and-time"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[lib]
+name = "massar_moyenne"
+
+[[bin]]
+name = "massar-moyenne"
+path = "src/bin/cli.rs"

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Massar Moyenne Calculator",
+  "description": "Unofficial Moroccan grade calculator: weighted moyenne out of 20, bac average 50/25/25, national-exam mark needed, mentions, Code Massar format check and the 2026-2027 school calendar; libraries for npm, PyPI, crates.io, pub.dev, NuGet, RubyGems and Packagist.",
+  "folders": ["packages", "skills"],
+  "excludeFolders": ["app/android", "packages/**/test", "packages/**/tests", "vendor", "packages/hf-space", "packages/docker/public", "packages/vscode/media"],
+  "rules": [
+    "Grades are out of 20 and stored in hundredths; results are rounded half up to two decimals.",
+    "Bac average = 50% national + 25% regional + 25% continuous assessment.",
+    "The national mark needed is rounded up; secured when <= 0, impossible when > 20.",
+    "The Code Massar check is a format check only (one letter + 9 digits); never ask for a password."
+  ]
+}

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moyenne Calculator · حاسبة المعدل</title>
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#17322b;--muted:#5d726c;--brand:#0f7a5c;--brand2:#e9f5f0;--bad:#b3261e;--line:#dbe4e0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.35rem;margin:0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.lang{display:flex;gap:4px}
+.lang button,.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 9px;cursor:pointer;font:inherit}
+.lang button.on,.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+table{width:100%;border-collapse:collapse}
+th{font-size:.8rem;color:var(--muted);text-align:start;font-weight:600;padding:0 4px 4px}
+td{padding:3px}
+td:nth-child(2),td:nth-child(3){width:22%}
+td:last-child{width:32px}
+input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--brand);border-color:transparent}
+tr.err input.g,tr.err input.c{border-color:var(--bad);background:#fdf0ef}
+.del{border:0;background:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.row{display:flex;gap:8px;margin:10px 0}
+.row button{border:0;background:var(--brand);color:#fff;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.row button.ghost{background:var(--brand2);color:var(--brand)}
+label{display:block;margin-bottom:10px}
+label span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+.result{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--brand2);border-radius:10px;padding:12px;margin-top:8px}
+.result strong{font-size:1.6rem;color:var(--brand)}
+.result small{color:var(--ink)}
+.note{color:var(--muted);font-size:.85rem}
+.out{font-weight:600;margin:8px 0}
+.out.reachable{color:var(--brand)}.out.impossible{color:var(--bad)}.out.secured{color:var(--brand)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line)}
+li.break{font-weight:600}
+li.hl{background:var(--brand2);border-radius:6px}
+li .d{direction:ltr;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:14px;color:var(--muted);font-size:.8rem;text-align:center}
+footer a{color:var(--brand)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--card:#16211e;--ink:#e3eeea;--muted:#9db1ab;--brand:#3fbf95;--brand2:#1d332c;--line:#2a3a35}input{background:#101a17}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-t="title">حاسبة المعدل</h1>
+      <p class="sub" data-t="sub"></p>
+    </div>
+    <div class="lang"><button type="button" data-l="ar">ع</button><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+  </header>
+  <nav class="tabs">
+    <button type="button" data-p="pAvg" data-t="tabAvg"></button>
+    <button type="button" data-p="pBac" data-t="tabBac"></button>
+    <button type="button" data-p="pNeed" data-t="tabNeed"></button>
+    <button type="button" data-p="pCode" data-t="tabCode"></button>
+    <button type="button" data-p="pCal" data-t="tabCal"></button>
+  </nav>
+  <section class="panel" id="pAvg">
+    <table><thead><tr><th data-t="subject"></th><th data-t="grade"></th><th data-t="coef"></th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="row"><button type="button" id="add" data-t="add"></button><button type="button" id="reset" class="ghost" data-t="reset"></button></div>
+    <div class="result"><span data-t="avg"></span><strong id="avgOut" dir="ltr">–</strong><small id="avgMention"></small></div>
+  </section>
+  <section class="panel" id="pBac" hidden>
+    <label><span data-t="national"></span><input id="bN" inputmode="decimal" placeholder="0 – 20"></label>
+    <label><span data-t="regional"></span><input id="bR" inputmode="decimal" placeholder="0 – 20"></label>
+    <label><span data-t="continuous"></span><input id="bC" inputmode="decimal" placeholder="0 – 20"></label>
+    <p class="note" data-t="bacNote"></p>
+    <div class="result"><span data-t="avg"></span><strong id="bacOut" dir="ltr">–</strong><small id="bacMention"></small></div>
+  </section>
+  <section class="panel" id="pNeed" hidden>
+    <label><span data-t="target"></span><input id="nT" inputmode="decimal" value="10"></label>
+    <label><span data-t="regional"></span><input id="nR" inputmode="decimal" placeholder="0 – 20"></label>
+    <label><span data-t="continuous"></span><input id="nC" inputmode="decimal" placeholder="0 – 20"></label>
+    <p class="out" id="needOut">–</p>
+  </section>
+  <section class="panel" id="pCode" hidden>
+    <label><span data-t="code"></span><input id="code" autocomplete="off" spellcheck="false" placeholder="G123456789" dir="ltr"></label>
+    <p class="note" data-t="codeHint"></p>
+    <p class="out" id="codeOut"></p>
+    <p class="note" id="codeNotes"></p>
+  </section>
+  <section class="panel" id="pCal" hidden>
+    <p class="out" id="calNext"></p>
+    <ul id="calList"></ul>
+  </section>
+  <footer>
+    <p data-t="unofficial"></p>
+    <p>Massar guides (login, results, calendar): <a href="https://waliyemassar.com/">Massar Service</a></p>
+  </footer>
+</main>
+<script>
+/*! massar-moyenne | MIT | Unofficial Moroccan grade (moyenne) calculator. Offline, no network. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.MassarMoyenne = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var MAX = 2000; // 20.00 in hundredths
+
+  function toHundredths(x, what) {
+    if (typeof x === 'string' && x.trim() !== '') x = Number(x.replace(',', '.'));
+    if (typeof x !== 'number' || !isFinite(x)) throw new RangeError(what + ' must be a finite number');
+    return Math.floor(x * 100 + 0.5 + 1e-9);
+  }
+  function grade(x) {
+    var g = toHundredths(x, 'grade');
+    if (g < 0 || g > MAX) throw new RangeError('grade must be between 0 and 20');
+    return g;
+  }
+  function coef(x) {
+    var c = toHundredths(x, 'coefficient');
+    if (c <= 0) throw new RangeError('coefficient must be greater than 0');
+    return c;
+  }
+  function divHalfUp(n, d) { return Math.floor((2 * n + d) / (2 * d)); }
+  function divCeil(n, d) { return n <= 0 ? -Math.floor(-n / d) : Math.floor((n + d - 1) / d); }
+  function out(h) { return h / 100; }
+
+  function subjectAverage(marks) {
+    if (!Array.isArray(marks) || marks.length === 0) throw new RangeError('at least one mark is required');
+    var s = 0;
+    for (var i = 0; i < marks.length; i++) s += grade(marks[i]);
+    return out(divHalfUp(s, marks.length));
+  }
+
+  // items: [{grade, coef}] or [[grade, coef]]
+  function weightedAverage(items) {
+    if (!Array.isArray(items) || items.length === 0) throw new RangeError('at least one subject is required');
+    var num = 0, den = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var g = grade(Array.isArray(it) ? it[0] : it.grade);
+      var c = coef(Array.isArray(it) ? it[1] : (it.coef !== undefined ? it.coef : it.coefficient));
+      num += g * c; den += c;
+    }
+    return out(divHalfUp(num, den));
+  }
+
+  function yearAverage(s1, s2) { return out(divHalfUp(grade(s1) + grade(s2), 2)); }
+
+  function bacAverage(national, regional, continuous) {
+    return out(divHalfUp(2 * grade(national) + grade(regional) + grade(continuous), 4));
+  }
+
+  function requiredNational(target, regional, continuous) {
+    if (target === undefined || target === null) target = 10;
+    var n = divCeil(4 * grade(target) - grade(regional) - grade(continuous), 2);
+    if (n <= 0) return { value: 0, status: 'secured' };
+    if (n > MAX) return { value: out(n), status: 'impossible' };
+    return { value: out(n), status: 'reachable' };
+  }
+
+  var MENTIONS = [
+    { key: 'ajourne', min: 0, fr: 'Non admis', ar: 'غير ناجح', en: 'Not passed' },
+    { key: 'passable', min: 10, fr: 'Passable', ar: 'مقبول', en: 'Pass' },
+    { key: 'assez_bien', min: 12, fr: 'Assez bien', ar: 'مستحسن', en: 'Fairly good' },
+    { key: 'bien', min: 14, fr: 'Bien', ar: 'حسن', en: 'Good' },
+    { key: 'tres_bien', min: 16, fr: 'Très bien', ar: 'حسن جدا', en: 'Very good' }
+  ];
+  function mention(avg) {
+    var g = grade(avg), m = MENTIONS[0];
+    for (var i = 0; i < MENTIONS.length; i++) if (g >= MENTIONS[i].min * 100) m = MENTIONS[i];
+    return { key: m.key, fr: m.fr, ar: m.ar, en: m.en };
+  }
+
+  function normalizeMassarCode(text) {
+    return String(text == null ? '' : text).replace(/\s+/g, '').replace(/@taalim\.ma$/i, '').toUpperCase();
+  }
+  function checkMassarCode(text) {
+    var raw = String(text == null ? '' : text);
+    var problems = [];
+    var normalized = normalizeMassarCode(raw);
+    if (normalized === '') return { normalized: '', valid: false, problems: ['empty'] };
+    if (/\s/.test(raw)) problems.push('has_spaces');
+    if (/@taalim\.ma\s*$/i.test(raw.trim())) problems.push('has_domain');
+    var bare = raw.replace(/\s+/g, '').replace(/@taalim\.ma$/i, '');
+    if (bare !== bare.toUpperCase()) problems.push('lowercase');
+    if (!/^[A-Z]/.test(normalized)) problems.push('first_not_letter');
+    if (normalized.length !== 10) problems.push('wrong_length');
+    if (/[^0-9]/.test(normalized.slice(1))) problems.push('non_digit');
+    return { normalized: normalized, valid: /^[A-Z][0-9]{9}$/.test(normalized), problems: problems };
+  }
+
+  var CALENDAR = [
+    ['break-1', 'break', '2026-10-18', '2026-10-25', 'الفترة البينية الأولى', '1ère période de vacances'],
+    ['unity-day', 'holiday', '2026-10-31', '2026-10-31', 'عيد الوحدة', "Fête de l'Unité"],
+    ['green-march', 'holiday', '2026-11-06', '2026-11-06', 'ذكرى المسيرة الخضراء', 'Marche Verte'],
+    ['independence', 'holiday', '2026-11-18', '2026-11-18', 'عيد الاستقلال', "Fête de l'Indépendance"],
+    ['break-2', 'break', '2026-12-06', '2026-12-13', 'الفترة البينية الثانية', '2ème période de vacances'],
+    ['new-year', 'holiday', '2027-01-01', '2027-01-01', 'رأس السنة الميلادية', 'Nouvel An'],
+    ['independence-manifesto', 'holiday', '2027-01-11', '2027-01-11', 'ذكرى تقديم وثيقة الاستقلال', "Manifeste de l'Indépendance"],
+    ['amazigh-new-year', 'holiday', '2027-01-14', '2027-01-14', 'رأس السنة الأمازيغية', 'Nouvel An amazigh'],
+    ['mid-year', 'break', '2027-01-24', '2027-01-31', 'عطلة منتصف السنة الدراسية', 'Vacances de mi-année'],
+    ['break-3', 'break', '2027-03-21', '2027-03-28', 'الفترة البينية الثالثة', '3ème période de vacances'],
+    ['labour-day', 'holiday', '2027-05-01', '2027-05-01', 'عيد الشغل', 'Fête du Travail'],
+    ['break-4', 'break', '2027-05-09', '2027-05-16', 'الفترة البينية الرابعة', '4ème période de vacances']
+  ].map(function (r) { return { key: r[0], type: r[1], start: r[2], end: r[3], ar: r[4], fr: r[5] }; });
+
+  function isoDate(d) {
+    if (d === undefined) d = new Date();
+    if (d instanceof Date) {
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+    if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    throw new RangeError('date must be a Date or YYYY-MM-DD');
+  }
+  function nextBreak(date) {
+    var d = isoDate(date);
+    for (var i = 0; i < CALENDAR.length; i++) {
+      var e = CALENDAR[i];
+      if (d >= e.start && d <= e.end) return Object.assign({ status: 'current' }, e);
+      if (e.start > d) return Object.assign({ status: 'upcoming' }, e);
+    }
+    return null;
+  }
+
+  return {
+    subjectAverage: subjectAverage,
+    weightedAverage: weightedAverage,
+    yearAverage: yearAverage,
+    bacAverage: bacAverage,
+    requiredNational: requiredNational,
+    mention: mention,
+    normalizeMassarCode: normalizeMassarCode,
+    checkMassarCode: checkMassarCode,
+    nextBreak: nextBreak,
+    CALENDAR: CALENDAR,
+    MENTIONS: MENTIONS.map(function (m) { return { key: m.key, min: m.min, fr: m.fr, ar: m.ar, en: m.en }; })
+  };
+});
+</script>
+<script>
+/* Moyenne calculator UI. Offline; nothing typed here leaves the device. */
+(function () {
+  'use strict';
+  var M = window.MassarMoyenne;
+  var T = {
+    ar: {
+      title: 'حاسبة المعدل', sub: 'معدل المواد، معدل البكالوريا والنقطة المطلوبة في الوطني',
+      tabAvg: 'المعدل', tabBac: 'الباكالوريا', tabNeed: 'النقطة المطلوبة', tabCode: 'رمز مسار', tabCal: 'العطل',
+      subject: 'المادة', grade: 'النقطة /20', coef: 'المعامل', add: '+ مادة', reset: 'مسح',
+      avg: 'المعدل', mention: 'الميزة', national: 'الامتحان الوطني', regional: 'الامتحان الجهوي',
+      continuous: 'المراقبة المستمرة', target: 'المعدل المستهدف', calc: 'احسب',
+      bacNote: 'المعدل = 50% الوطني + 25% الجهوي + 25% المراقبة المستمرة',
+      needOk: 'تحتاج على الأقل', needSecured: 'هدفك مضمون بنقط الجهوي والمراقبة المستمرة.',
+      needNo: 'غير ممكن: تحتاج', inNational: 'في الامتحان الوطني',
+      code: 'رمز مسار', codeHint: 'تحقق من شكل الرمز فقط (حرف + 9 أرقام). لا تكتب كلمة السر.',
+      valid: 'الشكل صحيح', invalid: 'الشكل غير صحيح', now: 'الآن', next: 'القادمة', none: 'لا توجد عطل أخرى هذا الموسم.',
+      unofficial: 'أداة غير رسمية ولا تتبع وزارة التربية الوطنية. كل الحسابات تتم على جهازك.',
+      sample: ['الرياضيات', 'الفيزياء', 'علوم الحياة والأرض', 'الفرنسية'],
+      problems: { has_spaces: 'حُذفت المسافات', has_domain: 'حُذف @taalim.ma', lowercase: 'حُوّلت الحروف إلى كبيرة',
+        first_not_letter: 'يجب أن يبدأ بحرف', wrong_length: 'يجب أن يتكون من 10 رموز', non_digit: 'بعد الحرف أرقام فقط', empty: 'فارغ' }
+    },
+    fr: {
+      title: 'Calculateur de moyenne', sub: 'Moyenne des matières, moyenne du bac et note nécessaire au national',
+      tabAvg: 'Moyenne', tabBac: 'Bac', tabNeed: 'Note requise', tabCode: 'Code Massar', tabCal: 'Vacances',
+      subject: 'Matière', grade: 'Note /20', coef: 'Coef.', add: '+ matière', reset: 'Effacer',
+      avg: 'Moyenne', mention: 'Mention', national: 'Examen national', regional: 'Examen régional',
+      continuous: 'Contrôle continu', target: 'Moyenne visée', calc: 'Calculer',
+      bacNote: 'Moyenne = 50 % national + 25 % régional + 25 % contrôle continu',
+      needOk: 'Il vous faut au moins', needSecured: 'Objectif déjà assuré par le régional et le contrôle continu.',
+      needNo: 'Impossible : il faudrait', inNational: "à l'examen national",
+      code: 'Code Massar', codeHint: 'Vérifie seulement le format (1 lettre + 9 chiffres). Ne tapez jamais de mot de passe.',
+      valid: 'Format correct', invalid: 'Format incorrect', now: 'En cours', next: 'Prochaines', none: "Plus de vacances cette année scolaire.",
+      unofficial: "Outil non officiel, sans lien avec le ministère de l'Éducation nationale. Tout est calculé sur votre appareil.",
+      sample: ['Mathématiques', 'Physique-chimie', 'SVT', 'Français'],
+      problems: { has_spaces: 'espaces retirés', has_domain: '@taalim.ma retiré', lowercase: 'mis en majuscules',
+        first_not_letter: 'doit commencer par une lettre', wrong_length: 'doit faire 10 caractères', non_digit: 'chiffres seulement après la lettre', empty: 'vide' }
+    },
+    en: {
+      title: 'Grade average calculator', sub: 'Subject averages, bac average and the national-exam mark you need',
+      tabAvg: 'Average', tabBac: 'Bac', tabNeed: 'Needed', tabCode: 'Code check', tabCal: 'Breaks',
+      subject: 'Subject', grade: 'Grade /20', coef: 'Coef.', add: '+ subject', reset: 'Clear',
+      avg: 'Average', mention: 'Mention', national: 'National exam', regional: 'Regional exam',
+      continuous: 'Continuous assessment', target: 'Target average', calc: 'Calculate',
+      bacNote: 'Average = 50% national + 25% regional + 25% continuous assessment',
+      needOk: 'You need at least', needSecured: 'Target already secured by the regional and continuous marks.',
+      needNo: 'Not reachable: you would need', inNational: 'on the national exam',
+      code: 'Student code', codeHint: 'Checks the format only (1 letter + 9 digits). Never type a password.',
+      valid: 'Format OK', invalid: 'Format not valid', now: 'Now', next: 'Next', none: 'No more breaks this school year.',
+      unofficial: 'Unofficial tool, not affiliated with the Ministry of National Education. Everything runs on your device.',
+      sample: ['Maths', 'Physics', 'Life and earth sciences', 'French'],
+      problems: { has_spaces: 'spaces removed', has_domain: '@taalim.ma removed', lowercase: 'upper-cased',
+        first_not_letter: 'must start with a letter', wrong_length: 'must be 10 characters', non_digit: 'digits only after the letter', empty: 'empty' }
+    }
+  };
+  var store = (function () { try { return window.localStorage; } catch (e) { return null; } })();
+  var lang = (store && store.getItem('mm.lang')) || 'ar';
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k) { return T[lang][k]; };
+  var fmt = function (n) { return n.toFixed(2); };
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function mentionText(avg) { var m = M.mention(avg); return lang === 'ar' ? m.ar : (lang === 'fr' ? m.fr : m.en); }
+
+  function addRow(name, grade, coef) {
+    var tr = el('tr');
+    var a = el('input', { type: 'text', 'class': 'name', 'aria-label': t('subject') }); a.value = name || '';
+    var b = el('input', { type: 'text', inputmode: 'decimal', 'class': 'g', 'aria-label': t('grade') }); b.value = grade === undefined ? '' : grade;
+    var c = el('input', { type: 'text', inputmode: 'decimal', 'class': 'c', 'aria-label': t('coef') }); c.value = coef === undefined ? '1' : coef;
+    var x = el('button', { type: 'button', 'class': 'del', 'aria-label': 'remove' }, '×');
+    x.addEventListener('click', function () { tr.remove(); calcAvg(); });
+    [a, b, c].forEach(function (i) { i.addEventListener('input', calcAvg); });
+    [a, b, c, x].forEach(function (i) { var td = el('td'); td.appendChild(i); tr.appendChild(td); });
+    $('rows').appendChild(tr);
+  }
+  function calcAvg() {
+    var items = [], rows = $('rows').querySelectorAll('tr'), bad = false, saved = [];
+    rows.forEach(function (r) {
+      var g = r.querySelector('.g').value.trim(), c = r.querySelector('.c').value.trim();
+      saved.push([r.querySelector('.name').value, g, c]);
+      if (g === '') return;
+      try { M.weightedAverage([[g, c || 1]]); items.push([g, c || 1]); r.classList.remove('err'); }
+      catch (e) { bad = true; r.classList.add('err'); }
+    });
+    if (store && !/[?&]demo=1/.test(location.search)) store.setItem('mm.rows', JSON.stringify(saved));
+    if (!items.length) { $('avgOut').textContent = '–'; $('avgMention').textContent = ''; return; }
+    var a = M.weightedAverage(items);
+    $('avgOut').textContent = fmt(a) + ' / 20';
+    $('avgMention').textContent = t('mention') + ': ' + mentionText(a);
+  }
+  function num(id) { return $(id).value.trim(); }
+  function calcBac() {
+    try {
+      var a = M.bacAverage(num('bN'), num('bR'), num('bC'));
+      $('bacOut').textContent = fmt(a) + ' / 20';
+      $('bacMention').textContent = t('mention') + ': ' + mentionText(a);
+    } catch (e) { $('bacOut').textContent = '–'; $('bacMention').textContent = ''; }
+  }
+  function calcNeed() {
+    try {
+      var r = M.requiredNational(num('nT') || 10, num('nR'), num('nC'));
+      var o = $('needOut'); o.textContent = '';
+      if (r.status === 'secured') o.textContent = t('needSecured');
+      else {
+        o.appendChild(document.createTextNode(t(r.status === 'impossible' ? 'needNo' : 'needOk') + ' '));
+        o.appendChild(el('bdi', { dir: 'ltr' }, fmt(r.value) + ' / 20'));
+        o.appendChild(document.createTextNode(' ' + t('inNational')));
+      }
+      $('needOut').className = 'out ' + r.status;
+    } catch (e) { $('needOut').textContent = '–'; $('needOut').className = 'out'; }
+  }
+  function calcCode() {
+    var v = $('code').value;
+    if (!v.trim()) { $('codeOut').textContent = ''; $('codeNotes').textContent = ''; return; }
+    var r = M.checkMassarCode(v);
+    $('codeOut').textContent = (r.valid ? '✓ ' + t('valid') : '✗ ' + t('invalid')) + ': ' + r.normalized;
+    $('codeOut').className = 'out ' + (r.valid ? 'reachable' : 'impossible');
+    $('codeNotes').textContent = r.problems.map(function (p) { return T[lang].problems[p]; }).join(' · ');
+  }
+  function renderCal() {
+    var list = $('calList'); list.innerHTML = '';
+    var nb = M.nextBreak(new Date());
+    var cn = $('calNext'); cn.textContent = '';
+    if (!nb) cn.textContent = t('none');
+    else {
+      cn.appendChild(document.createTextNode((nb.status === 'current' ? t('now') : t('next')) + ': ' + (lang === 'ar' ? nb.ar : nb.fr) + ' '));
+      cn.appendChild(el('bdi', { dir: 'ltr', 'class': 'd' }, nb.start + (nb.end !== nb.start ? ' → ' + nb.end : '')));
+    }
+    M.CALENDAR.forEach(function (e) {
+      var li = el('li', { 'class': e.type + (nb && nb.key === e.key ? ' hl' : '') });
+      li.appendChild(el('span', { 'class': 'd' }, e.start === e.end ? e.start : e.start + ' → ' + e.end));
+      li.appendChild(el('span', {}, lang === 'ar' ? e.ar : e.fr));
+      list.appendChild(li);
+    });
+  }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t(n.getAttribute('data-t')); });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === lang); });
+    calcAvg(); calcBac(); calcNeed(); calcCode(); renderCal();
+  }
+  function showTab(id) {
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p') === id); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.id !== id; });
+    if (store) store.setItem('mm.tab', id);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var saved = null;
+    try { saved = JSON.parse((store && store.getItem('mm.rows')) || 'null'); } catch (e) { saved = null; }
+    var demo = /[?&]demo=1/.test(location.search);
+    if (demo) saved = T[lang].sample.map(function (n, i) { return [n, ['14', '12,5', '9', '16'][i], [7, 5, 3, 2][i]]; });
+    if (saved && saved.length) saved.forEach(function (r) { addRow(r[0], r[1], r[2]); });
+    else T[lang].sample.forEach(function (n, i) { addRow(n, '', [7, 5, 5, 4][i]); });
+    $('add').addEventListener('click', function () { addRow('', '', 1); });
+    $('reset').addEventListener('click', function () { $('rows').innerHTML = ''; addRow('', '', 1); calcAvg(); });
+    ['bN', 'bR', 'bC'].forEach(function (i) { $(i).addEventListener('input', calcBac); });
+    ['nT', 'nR', 'nC'].forEach(function (i) { $(i).addEventListener('input', calcNeed); });
+    $('code').addEventListener('input', calcCode);
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-p')); }); });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () { lang = b.getAttribute('data-l'); if (store) store.setItem('mm.lang', lang); applyLang(); });
+    });
+    var q = /[?&]tab=(\w+)/.exec(location.search);
+    if (demo) { $('bN').value = '11'; $('bR').value = '13.5'; $('bC').value = '15'; $('nR').value = '8.5'; $('nC').value = '12'; $('code').value = ' g123456789'; }
+    showTab((q && q[1]) || (store && store.getItem('mm.tab')) || 'pAvg');
+    applyLang();
+  });
+})();
+</script>
+</body>
+</html>

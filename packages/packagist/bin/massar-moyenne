@@ -1,0 +1,81 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+foreach ([__DIR__ . '/../../../vendor/autoload.php', __DIR__ . '/../../../../../autoload.php'] as $a) {
+    if (is_file($a)) {
+        require $a;
+        break;
+    }
+}
+if (!class_exists(\WaliyeMassar\MassarMoyenne\Calculator::class)) {
+    require __DIR__ . '/../src/Calculator.php';
+}
+
+use WaliyeMassar\MassarMoyenne\Calculator as M;
+
+$args = array_slice($argv, 1);
+$cmd = array_shift($args);
+$target = 10.0;
+if (($i = array_search('--target', $args, true)) !== false) {
+    $target = (float) $args[$i + 1];
+    array_splice($args, $i, 2);
+}
+$ml = function ($a): string {
+    $x = M::mention($a);
+    return "{$x['fr']} | {$x['ar']} | {$x['en']}";
+};
+$num = fn ($s) => (float) str_replace(',', '.', (string) $s);
+try {
+    switch ($cmd) {
+        case 'subject':
+            printf("Subject average: %.2f/20\n", M::subjectAverage(array_map($num, $args)));
+            break;
+        case 'weighted':
+            $a = M::weightedAverage(array_map(fn ($s) => array_map($num, array_pad(explode(':', $s), 2, '1')), $args));
+            printf("Weighted average: %.2f/20\nMention: %s\n", $a, $ml($a));
+            break;
+        case 'year':
+            $a = M::yearAverage($num($args[0] ?? ''), $num($args[1] ?? ''));
+            printf("Annual average: %.2f/20\nMention: %s\n", $a, $ml($a));
+            break;
+        case 'bac':
+            $a = M::bacAverage($num($args[0] ?? ''), $num($args[1] ?? ''), $num($args[2] ?? ''));
+            printf("Bac average (50%% national + 25%% regional + 25%% continuous): %.2f/20\nMention: %s\n", $a, $ml($a));
+            break;
+        case 'need':
+            $r = M::requiredNational($target, $num($args[0] ?? ''), $num($args[1] ?? ''));
+            if ($r['status'] === 'secured') {
+                printf("Target %g/20 is already secured by the regional and continuous marks.\n", $target);
+            } elseif ($r['status'] === 'impossible') {
+                printf("Target %g/20 needs %.2f/20 on the national exam: not reachable.\n", $target, $r['value']);
+            } else {
+                printf("To reach %g/20 you need at least %.2f/20 on the national exam.\n", $target, $r['value']);
+            }
+            break;
+        case 'mention':
+            echo $ml($num($args[0] ?? '')), "\n";
+            break;
+        case 'code':
+            $r = M::checkMassarCode(implode(' ', $args));
+            echo ($r['valid'] ? 'Format OK' : 'Format not valid') . ': ' . ($r['normalized'] ?: '(empty)') . "\n";
+            if ($r['problems']) {
+                echo 'Notes: ' . implode(', ', $r['problems']) . "\n";
+            }
+            echo "Format check only; it cannot tell whether a code exists.\n";
+            break;
+        case 'holidays':
+            $b = M::nextBreak($args[0] ?? null);
+            echo $b ? (($b['status'] === 'current' ? 'Now' : 'Next') . ": {$b['fr']} | {$b['ar']} ({$b['start']} to {$b['end']})\n")
+                : "No more breaks in the 2026-2027 calendar.\n";
+            break;
+        default:
+            echo "massar-moyenne: unofficial Moroccan grade (moyenne) calculator. Offline.\n",
+                "Commands: subject, weighted g:c..., year s1 s2, bac N R C, need R C [--target T], mention avg, code CODE, holidays [date]\n",
+                "Not affiliated with the Ministry of National Education. Never type a password here.\n";
+    }
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
+    exit(1);
+}

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Moyenne & Bac Calculator (Maroc)",
+  "short_name": "Moyenne Calc",
+  "version": "1.0.0",
+  "description": "Moroccan grade average out of 20, bac average 50/25/25, national-exam mark needed, mentions and school breaks. Offline.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Moyenne & Bac Calculator",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "moyenne-bac-calculator@nbkdevs",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

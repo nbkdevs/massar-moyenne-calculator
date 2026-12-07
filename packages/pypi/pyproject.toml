@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "massar-moyenne"
+version = "1.0.0"
+description = "Unofficial Moroccan grade calculator for Massar marks: subject and weighted averages (moyenne), bac average 50/25/25, national-exam mark you still need, mentions, Code Massar format check, 2026-2027 school calendar. Offline, zero dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Waliye Massar" }]
+requires-python = ">=3.8"
+keywords = ["massar", "moyenne", "bac maroc", "morocco", "grade calculator", "moutamadris", "education"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Topic :: Education",
+  "Natural Language :: Arabic",
+  "Natural Language :: French",
+]
+
+[project.urls]
+Homepage = "https://waliyemassar.com/"
+Documentation = "https://waliyemassar.com/"
+Source = "https://github.com/nbkdevs/massar-moyenne-calculator"
+Issues = "https://github.com/nbkdevs/massar-moyenne-calculator/issues"
+
+[project.scripts]
+massar-moyenne = "massar_moyenne.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

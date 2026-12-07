@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moyenne Calculator · حاسبة المعدل</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-t="title">حاسبة المعدل</h1>
+      <p class="sub" data-t="sub"></p>
+    </div>
+    <div class="lang"><button type="button" data-l="ar">ع</button><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+  </header>
+  <nav class="tabs">
+    <button type="button" data-p="pAvg" data-t="tabAvg"></button>
+    <button type="button" data-p="pBac" data-t="tabBac"></button>
+    <button type="button" data-p="pNeed" data-t="tabNeed"></button>
+    <button type="button" data-p="pCode" data-t="tabCode"></button>
+    <button type="button" data-p="pCal" data-t="tabCal"></button>
+  </nav>
+  <section class="panel" id="pAvg">
+    <table><thead><tr><th data-t="subject"></th><th data-t="grade"></th><th data-t="coef"></th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="row"><button type="button" id="add" data-t="add"></button><button type="button" id="reset" class="ghost" data-t="reset"></button></div>
+    <div class="result"><span data-t="avg"></span><strong id="avgOut" dir="ltr">–</strong><small id="avgMention"></small></div>
+  </section>
+  <section class="panel" id="pBac" hidden>
+    <label><span data-t="national"></span><input id="bN" inputmode="decimal" placeholder="0 – 20"></label>
+    <label><span data-t="regional"></span><input id="bR" inputmode="decimal" placeholder="0 – 20"></label>
+    <label><span data-t="continuous"></span><input id="bC" inputmode="decimal" placeholder="0 – 20"></label>
+    <p class="note" data-t="bacNote"></p>
+    <div class="result"><span data-t="avg"></span><strong id="bacOut" dir="ltr">–</strong><small id="bacMention"></small></div>
+  </section>
+  <section class="panel" id="pNeed" hidden>
+    <label><span data-t="target"></span><input id="nT" inputmode="decimal" value="10"></label>
+    <label><span data-t="regional"></span><input id="nR" inputmode="decimal" placeholder="0 – 20"></label>
+    <label><span data-t="continuous"></span><input id="nC" inputmode="decimal" placeholder="0 – 20"></label>
+    <p class="out" id="needOut">–</p>
+  </section>
+  <section class="panel" id="pCode" hidden>
+    <label><span data-t="code"></span><input id="code" autocomplete="off" spellcheck="false" placeholder="G123456789" dir="ltr"></label>
+    <p class="note" data-t="codeHint"></p>
+    <p class="out" id="codeOut"></p>
+    <p class="note" id="codeNotes"></p>
+  </section>
+  <section class="panel" id="pCal" hidden>
+    <p class="out" id="calNext"></p>
+    <ul id="calList"></ul>
+  </section>
+  <footer>
+    <p data-t="unofficial"></p>
+    <!--SITE-LINK-->
+  </footer>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

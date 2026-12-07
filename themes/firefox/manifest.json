@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Zellige Morning",
+  "version": "1.0.0",
+  "description": "Emerald frame, soft cream toolbar and a sunlit Moroccan zellige tile wall on every new tab.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zellige-morning-theme@nbkdevs",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/header.png"
+    },
+    "colors": {
+      "frame": "rgb(14, 92, 70)",
+      "frame_inactive": "rgb(52, 120, 100)",
+      "tab_background_text": "rgb(232, 246, 238)",
+      "tab_text": "rgb(20, 60, 48)",
+      "tab_selected": "rgb(248, 243, 230)",
+      "tab_line": "rgb(14, 92, 70)",
+      "tab_loading": "rgb(14, 92, 70)",
+      "toolbar": "rgb(248, 243, 230)",
+      "toolbar_text": "rgb(20, 60, 48)",
+      "icons": "rgb(20, 60, 48)",
+      "bookmark_text": "rgb(14, 92, 70)",
+      "toolbar_field": "rgb(255, 252, 246)",
+      "toolbar_field_text": "rgb(20, 60, 48)",
+      "toolbar_field_border": "rgb(14, 92, 70)",
+      "toolbar_field_focus": "rgb(255, 252, 246)",
+      "toolbar_field_text_focus": "rgb(20, 60, 48)",
+      "popup": "rgb(248, 243, 230)",
+      "popup_text": "rgb(20, 60, 48)",
+      "ntp_background": "rgb(240, 232, 214)",
+      "ntp_text": "rgb(20, 60, 48)"
+    }
+  }
+}

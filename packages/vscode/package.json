@@ -1,0 +1,33 @@
+{
+  "name": "massar-moyenne-calculator",
+  "displayName": "Massar Moyenne Calculator (unofficial)",
+  "description": "Unofficial Moroccan grade calculator for VS Code: weighted moyenne out of 20, bac average 50/25/25, national-exam mark needed, Code Massar format check, 2026-2027 breaks. Insert results as Markdown. Offline.",
+  "version": "1.0.0",
+  "publisher": "nbkdevs",
+  "author": { "name": "Waliye Massar", "url": "https://waliyemassar.com/" },
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://waliyemassar.com/",
+  "bugs": { "url": "https://github.com/nbkdevs/massar-moyenne-calculator/issues" },
+  "repository": { "type": "git", "url": "https://github.com/nbkdevs/massar-moyenne-calculator.git", "directory": "packages/vscode" },
+  "galleryBanner": { "color": "#0f7a5c", "theme": "dark" },
+  "engines": { "vscode": "^1.74.0" },
+  "categories": ["Education", "Other"],
+  "keywords": ["massar", "moyenne", "bac maroc", "morocco", "grade calculator", "education", "markdown table"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "moyenneCalculator.open", "title": "Open Moyenne Calculator", "category": "Moyenne" },
+      { "command": "moyenneCalculator.insertAverage", "title": "Insert Weighted Average (Markdown Table)", "category": "Moyenne" },
+      { "command": "moyenneCalculator.insertBac", "title": "Insert Bac Average (Markdown Table)", "category": "Moyenne" }
+    ]
+  },
+  "scripts": {
+    "compile": "node --check extension.js && node --check lib/report.js && node --check lib/panel.js && node --check media/core.js && node --check media/app.js",
+    "test": "node --test test/*.test.js",
+    "vscode:prepublish": "npm run compile && npm test",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {}
+}
