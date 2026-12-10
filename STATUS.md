@@ -3,9 +3,9 @@
 Target: https://waliyemassar.com/ (brand Waliye Massar, og:site_name "Massar Service").
 Anchors: massar service, massar, مسار, massar moutamadris, massar login, massar waliye. Dofollow pages use "Massar Service"/"massar"; nofollow pages use variations, the brand or the naked URL; browser stores use homepage/support fields only; Amazon descriptions carry no URL. See BRAND.md.
 
-Tracking sheet: [Ultimate Backlinks Sheet for Waliye Massar](https://docs.google.com/spreadsheets/d/1MUryL8_ietiPeuuFrzNq0P6OSSLIInvcxBrerGIXGvQ) (Softrank tab). Source of truth for the table below, synced 9 Dec 2026 (Asia/Karachi). Publishing approved by Nazzal. Target: at least 35 live links.
+Tracking sheet: [Ultimate Backlinks Sheet for Waliye Massar](https://docs.google.com/spreadsheets/d/1MUryL8_ietiPeuuFrzNq0P6OSSLIInvcxBrerGIXGvQ) (Softrank tab). Source of truth for the table below, synced 10 Dec 2026 (Asia/Karachi). Publishing approved by Nazzal. Target: at least 35 live links.
 
-**47 published or submitted** (42 Live, 5 Pending Review). Re-checked 9 Dec 2026, 3:00 PM Asia/Karachi.
+**48 published or submitted** (43 Live, 5 Pending Review). Re-checked 10 Dec 2026, 9:40 AM Asia/Karachi.
 
 | # | Platform | Item Type | Link Type | Item URL | Status |
 |---|---|---|---|---|---|
@@ -56,6 +56,7 @@ Tracking sheet: [Ultimate Backlinks Sheet for Waliye Massar](https://docs.google
 | 45 | jsDelivr | NPM Package | | https://www.jsdelivr.com/package/npm/massar-moyenne | Live (auto-indexed mirror) |
 | 46 | piwheels | Python Package | | https://www.piwheels.org/project/massar-moyenne/ | Live (auto-indexed mirror) |
 | 47 | RubyDoc.info | Ruby Package | | https://www.rubydoc.info/gems/massar-moyenne | Live (auto-indexed mirror) |
+| 48 | lib.rs | Rust package | | https://lib.rs/crates/massar-moyenne | Live (auto-indexed mirror; site links rel="nofollow ugc") |
 
 DA/DR values stay on the sheet. GitHub release v1.0.0 includes the APK, HTML file, vsix, and extension/theme zips.
 
@@ -76,4 +77,5 @@ Still unsubmitted, not dropped: Open VSX, Snapcraft.
 - **Context7** — now parsed and live (8 Dec 2026); the page links to the GitHub repo, not to waliyemassar.com.
 - **Product Hunt** — confirmed launched: the launches page says "Launched on December 8th, 2026".
 - **Review queues** — Firefox extension (exists on AMO but not public yet), Libraries.io (site returns 403 to automated checks, unverified), Launching Next (in queue, no public page), PitchWall (product URL is 404 "Product not found"), TinyLaunch (11 Jan 2027).
-- **Auto-indexed mirrors** — jsDelivr, piwheels and RubyDoc.info are live (logged). lib.rs errors with "Error during reindexing of the crate ... timed out", so not live yet. FuGet: www.fuget.org now 301-redirects to an unrelated gambling site (ojapiano.com), so the mirror looks dead.
+- **Auto-indexed mirrors** — jsDelivr, piwheels, RubyDoc.info and lib.rs are live (logged). FuGet: www.fuget.org now 301-redirects to an unrelated gambling site (ojapiano.com), so the mirror looks dead.
+- **Sheet change (seen 10 Dec)** — the Uneed and UI Comet rows are no longer in the Softrank tab (removed by someone else). A UI Comet launches page exists: https://launches.uicomet.com/products/moyenne-and-bac-calculator-maroc-_lvu4qg ("Product Website" links https://waliyemassar.com/?ref=launches.uicomet.com, no rel). Not logged, since the row is gone.
