@@ -79,5 +79,5 @@ Still unsubmitted, not dropped: Open VSX, Snapcraft.
 - **Product Hunt** — confirmed launched: the launches page says "Launched on December 8th, 2026".
 - **Review queues** — Libraries.io (site returns 403 to automated checks, unverified), Launching Next (in queue, no public page), PitchWall (product URL is 404 "Product not found"), TinyLaunch (11 Jan 2027).
 - **Auto-indexed mirrors** — jsDelivr, piwheels, RubyDoc.info and lib.rs are live (logged). FuGet: www.fuget.org now 301-redirects to an unrelated gambling site (ojapiano.com), so the mirror looks dead.
-- **Sheet change (10 Dec)** — the Smithery and Uneed rows were removed from the Softrank tab by someone else. UI Comet was re-added as row 56 with Nazzal's OK.
+- **Sheet change (10 Dec)** — the Smithery and Uneed rows were removed from the Softrank tab by someone else. UI Comet was re-added with Nazzal's OK (it is now the last row, row 54, after today's two deletions).
 - **Removed (10 Dec)** — npm.io https://npm.io/package/massar-moyenne is 404 "Package Not Found" (the npm registry still has the package; npm.io still serves lodash/react). Design Nominees https://www.designnominees.com/apps/moyenne-bac-calculator-maroc shows "404! Page Not Found". Both rows were deleted from the Softrank tab on 10 Dec 2026 with Nazzal's OK.
